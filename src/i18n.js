@@ -117,7 +117,7 @@ const es = {
     ['Agua corporal', '60 % ♂ · 50 % ♀ (LIC 25 L · intersticial 10 L · plasma 5 L)'], ['SIADH', 'uOsm > 100 · uNa > 20–30 · urato < 4'],
     ['Corrección de hiponatremia crónica', '6–8 mEq/L/24 h, nunca > 10'], ['SS 3 % en síntomas graves', 'bolos de 100 mL, hasta 3'],
     ['Hipernatremia', 'corregir en ~48 h'], ['K⁺ IV', '≤ 10–20 mEq/h'], ['K⁺ oral', '100–150 mEq/día']],
-  schem: { aria: 'Esquema de compartimentos de agua, neurona, túbulo colector y ECG', lic: 'Intracelular', intersticial: 'Intersticial', plasma: 'Plasma', neurona: 'Neurona', colector: 'Túbulo colector', ecg: 'ECG' },
+  schem: { aria: 'Esquema de compartimentos de agua, neurona, túbulo colector y ECG', lic: 'Intracelular', intersticial: 'Intersticial', plasma: 'Plasma', neurona: 'Neurona', colector: 'Túbulo colector', ecg: 'ECG', cerebro: 'Cerebro', ods: 'Mielina de la protuberancia en riesgo' },
 };
 
 const en = {
@@ -205,7 +205,7 @@ const en = {
     ['Total body water', '60 % ♂ · 50 % ♀ (ICF 25 L · interstitial 10 L · plasma 5 L)'], ['SIADH', 'uOsm > 100 · uNa > 20–30 · urate < 4'],
     ['Chronic hyponatraemia correction', '6–8 mEq/L/24 h, never > 10'], ['3 % saline for severe symptoms', '100 mL boluses, up to 3'],
     ['Hypernatraemia', 'correct over ~48 h'], ['IV K⁺', '≤ 10–20 mEq/h'], ['Oral K⁺', '100–150 mEq/day']],
-  schem: { aria: 'Diagram of body-water compartments, a neuron, the collecting duct and the ECG', lic: 'Intracellular', intersticial: 'Interstitial', plasma: 'Plasma', neurona: 'Neuron', colector: 'Collecting duct', ecg: 'ECG' },
+  schem: { aria: 'Diagram of body-water compartments, a neuron, the collecting duct and the ECG', lic: 'Intracellular', intersticial: 'Interstitial', plasma: 'Plasma', neurona: 'Neuron', colector: 'Collecting duct', ecg: 'ECG', cerebro: 'Brain', ods: 'Pontine myelin at risk' },
 };
 
 export const STR = { es, en };
