@@ -3,7 +3,7 @@
 // a too-fast correction risks osmotic demyelination); one cell with water arrows crossing its membrane according
 // to plasma osmolality; the collecting duct with ADH-driven aquaporin-2; and a live ECG redrawn from serum K⁺ and
 // QRS width. The site of the selected entity is highlighted. Built once per entity and language, then updated.
-import { stage, set, txt, show, place, hot, clamp, esc } from './kit.js';
+import { stage, set, txt, show, place, hot, clamp, esc, asset } from './kit.js';
 
 const BODY = 'M120 22C134 22 140 33 139 46C138 57 133 64 129 68V78C136 84 150 84 158 90C168 97 169 112 170 128C172 150 175 172 177 196C177 206 169 208 167 199C164 178 160 158 156 138C155 152 155 164 156 178C158 200 156 226 152 250C150 280 148 300 147 322C147 332 128 332 128 322C127 290 125 250 121 214H119C115 250 113 290 112 322C112 332 93 332 93 322C92 300 90 280 88 250C84 226 82 200 84 178C85 164 85 152 84 138C80 158 76 178 73 199C71 208 63 206 63 196C65 172 68 150 70 128C71 112 72 97 82 90C90 84 104 84 111 78V68C107 64 102 57 101 46C100 33 106 22 120 22Z';
 const TOP = 70, BOT = 330; // fillable height of the body
@@ -38,8 +38,8 @@ function build(e, tr) {
   <!-- brain in a fixed skull -->
   <path d="M286 150 C 286 92 328 58 386 58 C 444 58 486 92 486 150 C 486 186 468 206 446 214 H 326 C 304 206 286 186 286 150 Z" fill="url(#gBon)" stroke="#A08A58" stroke-width="5" filter="url(#rel)"/><path d="M297 150C297 100 336 69 386 69C436 69 475 100 475 150C475 180 460 196 442 203H330C312 196 297 180 297 150Z" fill="#CFE6F2"/>
   <g data-r="brain" style="transform: translate(386px, 146px) scale(.9)">
-    <path data-r="brainP" d="M-88 0 C -88 -50 -50 -76 0 -76 C 50 -76 88 -50 88 0 C 88 34 66 54 40 60 H -40 C -66 54 -88 34 -88 0 Z" fill="url(#gBrn)" stroke="#8E5A50" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#relB)"/>
-    <path d="M0 -76V-34M-20 -73C-24-60-14-54-20-42M-42 -65C-48-54-34-46-40-34M-62 -50C-64-40-50-34-54-24M-79 -28C-74-20-62-22-60-12M-87 -4C-76-4-72 6-60 4M-84 22C-72 18-66 28-54 22M-66 44C-60 34-50 40-42 30M-40 60C-38 48-30 50-26 40M20 -73C24-60 14-54 20-42M42 -65C48-54 34-46 40-34M62 -50C64-40 50-34 54-24M79 -28C74-20 62-22 60-12M87 -4C76-4 72 6 60 4M84 22C72 18 66 28 54 22M66 44C60 34 50 40 42 30M40 60C38 48 30 50 26 40" fill="none" stroke="#8E5A50" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M-4 -30C-22-34-34-20-28-4C-20-10-10-12-4-8ZM4 -30C22-34 34-20 28-4C20-10 10-12 4-8Z" fill="#BFE0EE" stroke="#6E93A8" vector-effect="non-scaling-stroke"/><path d="M-30 6C-26 24-10 28-6 14M30 6C26 24 10 28 6 14" fill="none" stroke="#A47A6E" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    <path data-r="brainP" d="M-90 0 C -92 -46 -60 -86 0 -84 C 60 -86 92 -46 90 0 C 92 40 76 72 48 70 C 28 66 16 40 0 40 C -16 40 -28 66 -48 70 C -76 72 -92 40 -90 0 Z" fill="none" stroke="none" stroke-width="3" vector-effect="non-scaling-stroke"/>
+    <image href="${asset('brain.webp')}" x="-88" y="-83" width="176" height="152.952"/>
   </g>
   <rect data-r="pons" x="370" y="196" width="32" height="18" rx="7" fill="#F2C94C" stroke="#8A5E14" opacity="0"/>
   <text data-r="ponsT" x="410" y="232" class="small" opacity="0" style="fill:var(--hot);font-weight:700">${L('ods')}</text>
