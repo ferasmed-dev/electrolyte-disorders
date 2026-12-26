@@ -5,7 +5,7 @@
 // QRS width. The site of the selected entity is highlighted. Built once per entity and language, then updated.
 import { stage, set, txt, show, place, hot, clamp, esc } from './kit.js';
 
-const BODY = 'M120 66 a22 22 0 1 1 0.1 0 Z M86 70 H154 C 166 70 172 78 172 90 V 196 C 172 204 166 208 160 208 V 330 H 130 V 222 H 110 V 330 H 80 V 208 C 74 208 68 204 68 196 V 90 C 68 78 74 70 86 70 Z';
+const BODY = 'M120 22C134 22 140 33 139 46C138 57 133 64 129 68V78C136 84 150 84 158 90C168 97 169 112 170 128C172 150 175 172 177 196C177 206 169 208 167 199C164 178 160 158 156 138C155 152 155 164 156 178C158 200 156 226 152 250C150 280 148 300 147 322C147 332 128 332 128 322C127 290 125 250 121 214H119C115 250 113 290 112 322C112 332 93 332 93 322C92 300 90 280 88 250C84 226 82 200 84 178C85 164 85 152 84 138C80 158 76 178 73 199C71 208 63 206 63 196C65 172 68 150 70 128C71 112 72 97 82 90C90 84 104 84 111 78V68C107 64 102 57 101 46C100 33 106 22 120 22Z';
 const TOP = 70, BOT = 330; // fillable height of the body
 
 function build(e, tr) {
@@ -24,38 +24,38 @@ function build(e, tr) {
   <text x="360" y="44" text-anchor="middle" class="small muted">mEq/L</text>
   <!-- body water -->
   <g clip-path="url(#bodyClip)">
-    <rect x="60" y="0" width="120" height="400" fill="var(--surface)"/>
+    <rect x="60" y="0" width="120" height="400" fill="url(#gSkn)"/>
     <rect data-r="wIcf" x="60" y="${BOT}" width="120" height="0" fill="var(--cyst)"/>
     <rect data-r="wIsf" x="60" y="${BOT}" width="120" height="0" fill="var(--band)" style="fill: color-mix(in srgb, var(--s1) 22%, var(--cyst))"/>
-    <rect data-r="wPl" x="60" y="${BOT}" width="120" height="0" fill="var(--vessel)" opacity=".45"/>
+    <rect data-r="wPl" x="60" y="${BOT}" width="120" height="0" fill="#D9483B" opacity=".7"/>
   </g>
-  <path data-r="bodyOut" d="${BODY}" fill="none" stroke="var(--tissue-line)" stroke-width="2"/>
+  <path d="${BODY}" fill="url(#gSkn)" opacity=".28"/><path data-r="bodyOut" d="${BODY}" fill="none" stroke="#BD8763" stroke-width="3.4" filter="url(#rel)"/>
   <g class="small">
     <text data-r="tIcf" x="184" y="300" class="small"></text>
     <text data-r="tIsf" x="184" y="200" class="small"></text>
     <text data-r="tPl" x="184" y="160" class="small"></text>
   </g>
   <!-- brain in a fixed skull -->
-  <path d="M286 150 C 286 92 328 58 386 58 C 444 58 486 92 486 150 C 486 186 468 206 446 214 H 326 C 304 206 286 186 286 150 Z" fill="var(--bone)" stroke="var(--bone-line)" stroke-width="3"/>
+  <path d="M286 150 C 286 92 328 58 386 58 C 444 58 486 92 486 150 C 486 186 468 206 446 214 H 326 C 304 206 286 186 286 150 Z" fill="url(#gBon)" stroke="#A08A58" stroke-width="5" filter="url(#rel)"/><path d="M297 150C297 100 336 69 386 69C436 69 475 100 475 150C475 180 460 196 442 203H330C312 196 297 180 297 150Z" fill="#CFE6F2"/>
   <g data-r="brain" style="transform: translate(386px, 146px) scale(.9)">
-    <path data-r="brainP" d="M-88 0 C -88 -50 -50 -76 0 -76 C 50 -76 88 -50 88 0 C 88 34 66 54 40 60 H -40 C -66 54 -88 34 -88 0 Z" fill="var(--tissue2)" stroke="var(--tissue-line)" stroke-width="2" vector-effect="non-scaling-stroke"/>
-    <path d="M-64 -24 C -44 -40 -28 -12 -6 -30 M12 -34 C 34 -18 50 -40 70 -22 M-66 16 C -40 4 -24 30 2 12 M18 10 C 40 28 56 6 74 20" fill="none" stroke="var(--tissue-line)" vector-effect="non-scaling-stroke" opacity=".7"/>
+    <path data-r="brainP" d="M-88 0 C -88 -50 -50 -76 0 -76 C 50 -76 88 -50 88 0 C 88 34 66 54 40 60 H -40 C -66 54 -88 34 -88 0 Z" fill="url(#gBrn)" stroke="#8E5A50" stroke-width="2" vector-effect="non-scaling-stroke" filter="url(#relB)"/>
+    <path d="M0 -76V-34M-20 -73C-24-60-14-54-20-42M-42 -65C-48-54-34-46-40-34M-62 -50C-64-40-50-34-54-24M-79 -28C-74-20-62-22-60-12M-87 -4C-76-4-72 6-60 4M-84 22C-72 18-66 28-54 22M-66 44C-60 34-50 40-42 30M-40 60C-38 48-30 50-26 40M20 -73C24-60 14-54 20-42M42 -65C48-54 34-46 40-34M62 -50C64-40 50-34 54-24M79 -28C74-20 62-22 60-12M87 -4C76-4 72 6 60 4M84 22C72 18 66 28 54 22M66 44C60 34 50 40 42 30M40 60C38 48 30 50 26 40" fill="none" stroke="#8E5A50" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M-4 -30C-22-34-34-20-28-4C-20-10-10-12-4-8ZM4 -30C22-34 34-20 28-4C20-10 10-12 4-8Z" fill="#BFE0EE" stroke="#6E93A8" vector-effect="non-scaling-stroke"/><path d="M-30 6C-26 24-10 28-6 14M30 6C26 24 10 28 6 14" fill="none" stroke="#A47A6E" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
   </g>
-  <rect data-r="pons" x="370" y="196" width="32" height="18" rx="7" fill="var(--myelin)" opacity="0"/>
+  <rect data-r="pons" x="370" y="196" width="32" height="18" rx="7" fill="#F2C94C" stroke="#8A5E14" opacity="0"/>
   <text data-r="ponsT" x="410" y="232" class="small" opacity="0" style="fill:var(--hot);font-weight:700">${L('ods')}</text>
   <text data-r="brainT" x="386" y="232" text-anchor="middle" class="small">${L('cerebro')}</text>
   <!-- one cell, water crossing the membrane -->
-  <ellipse data-r="cell" cx="380" cy="300" rx="34" ry="21" fill="var(--cyst)" stroke="var(--s1)" stroke-width="2"/>
+  <ellipse data-r="cell" cx="380" cy="300" rx="34" ry="21" fill="url(#gCel)" stroke="#A8604E" stroke-width="2.5" filter="url(#rel)"/>
   <g data-r="win" opacity="0">${arrows('in')}</g>
   <g data-r="wout" opacity="0">${arrows('out')}</g>
   <text data-r="posm" x="362" y="360" text-anchor="middle" class="val"></text>
-  <text data-r="cellT" x="380" y="306" text-anchor="middle" class="small">${L('neurona')}</text>
+  <text data-r="cellT" x="380" y="306" text-anchor="middle" class="small" style="fill:#3E1E18;font-weight:600">${L('neurona')}</text>
   <!-- collecting duct with AQP2 -->
   <g data-r="cd">
-    <rect x="504" y="60" width="200" height="86" rx="12" fill="var(--tissue)" stroke="var(--tissue-line)" stroke-width="1.5"/>
-    <text x="514" y="80" class="small">${L('colector')}</text>
+    <rect x="504" y="60" width="200" height="86" rx="12" fill="url(#gCel)" stroke="#A8604E" stroke-width="1.5" filter="url(#rel)"/><path d="M554 86V146M604 86V146M654 86V146" stroke="#C98A78" stroke-width="1.6"/>${[529,579,629,679].map((x)=>`<circle cx="${x}" cy="134" r="7" fill="url(#gNuc)"/>`).join('')}
+    <text x="514" y="80" class="small" style="fill:#3E1E18;font-weight:600">${L('colector')}</text>
   </g>
-  ${Array.from({ length: 8 }, (_, i) => `<rect data-r="aq${i}" x="${516 + i * 23}" y="94" width="12" height="30" rx="4" fill="var(--s1)" opacity=".12"/>`).join('')}
+  ${Array.from({ length: 8 }, (_, i) => `<rect data-r="aq${i}" x="${516 + i * 23}" y="94" width="12" height="30" rx="5" fill="url(#gPrB)" stroke="#1F4472" opacity=".12"/>`).join('')}
   <text data-r="adh" x="604" y="166" text-anchor="middle" class="val"></text>
   <!-- ECG -->
   <g data-r="ecgBox"><rect x="440" y="250" width="270" height="150" rx="12" fill="var(--surface)" stroke="var(--ring)"/>

@@ -150,3 +150,12 @@ Herramienta docente · no apta para uso clínico — Teaching tool · not for cl
 - Playback runs at half the previous speed so each step can be followed.
 - The evolution-over-time charts (untreated vs treated curves) were removed. A disease card built from the entity text (what happens, key parameters, what you see, treatment) takes their place.
 - The main diagram was redrawn as a detailed, persistent SVG (`src/kit.js`): it is built once per entity and then only updated, so every change eases instead of jumping.
+
+## References and drawings
+
+Circled numbers in the page open the source of a fact.
+
+- Betts JG et al. *Anatomy and Physiology 2e*, 26.1 Body Fluids and Fluid Compartments. OpenStax, 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/26-1-body-fluids-and-fluid-compartments
+- Lv X et al. Osmotic Demyelination Syndrome: Clinical, Neuroimaging Characteristics, and Outcomes in a Series of 18 Cases. *Biomed Res Int*, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8178002/
+
+Drawings are original vector work; no figure was copied or traced. The model and its values did not change with the redesign.
